@@ -1,51 +1,73 @@
-import { useState, useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-const COINS_KEY = "jfp_coins";
-const DEFAULT_COINS = 10_000;
+const GC_KEY = "cc_gc";
+const SC_KEY = "cc_sc";
 
-export function readCoins(): number {
+const DEFAULT_GC = 10000;
+const DEFAULT_SC = 0;
+
+function safeReadNumber(key: string, fallback: number) {
   try {
-    const stored = localStorage.getItem(COINS_KEY);
-    if (stored !== null) {
-      const n = parseInt(stored, 10);
-      if (!isNaN(n) && n >= 0) return n;
-    }
-  } catch {}
-  return DEFAULT_COINS;
+    const raw = localStorage.getItem(key);
+    if (raw == null) return fallback;
+
+    const value = parseInt(raw, 10);
+    if (Number.isNaN(value) || value < 0) return fallback;
+
+    return value;
+  } catch {
+    return fallback;
+  }
 }
 
-export function writeCoins(n: number) {
+function safeWriteNumber(key: string, value: number) {
   try {
-    const clamped = Math.max(0, Math.round(n));
-    localStorage.setItem(COINS_KEY, String(clamped));
-    window.dispatchEvent(
-      new StorageEvent("storage", {
-        key: COINS_KEY,
-        newValue: String(clamped),
-      }),
-    );
-  } catch {}
+    const next = Math.max(0, Math.round(value));
+    localStorage.setItem(key, String(next));
+    window.dispatchEvent(new Event("critter-cash-wallet-updated"));
+  } catch {
+    // ignore localStorage failures
+  }
 }
 
-export function useCoins() {
-  const [coins, setCoinsState] = useState<number>(() => readCoins());
+export function readGoldCoins() {
+  return safeReadNumber(GC_KEY, DEFAULT_GC);
+}
+
+export function writeGoldCoins(value: number) {
+  safeWriteNumber(GC_KEY, value);
+}
+
+export function readSweepsCoins() {
+  return safeReadNumber(SC_KEY, DEFAULT_SC);
+}
+
+export function writeSweepsCoins(value: number) {
+  safeWriteNumber(SC_KEY, value);
+}
+
+export function readCoins() {
+  return readGoldCoins();
+}
+
+export function writeCoins(value: number) {
+  writeGoldCoins(value);
+}
+
+export function useGoldCoins() {
+  const [coins, setCoinsState] = useState(() => readGoldCoins());
 
   useEffect(() => {
-    const handler = (e: StorageEvent) => {
-      if (e.key === COINS_KEY) {
-        setCoinsState(readCoins());
-      }
-    };
-    const onVisible = () => {
-      if (document.visibilityState === "visible") {
-        setCoinsState(readCoins());
-      }
-    };
-    window.addEventListener("storage", handler);
-    document.addEventListener("visibilitychange", onVisible);
+    const sync = () => setCoinsState(readGoldCoins());
+
+    window.addEventListener("storage", sync);
+    window.addEventListener("critter-cash-wallet-updated", sync);
+    document.addEventListener("visibilitychange", sync);
+
     return () => {
-      window.removeEventListener("storage", handler);
-      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("critter-cash-wallet-updated", sync);
+      document.removeEventListener("visibilitychange", sync);
     };
   }, []);
 
@@ -53,10 +75,43 @@ export function useCoins() {
     setCoinsState((prev) => {
       const next = typeof value === "function" ? value(prev) : value;
       const clamped = Math.max(0, Math.round(next));
-      writeCoins(clamped);
+      writeGoldCoins(clamped);
       return clamped;
     });
   }, []);
 
   return [coins, setCoins] as const;
+}
+
+export function useSweepsCoins() {
+  const [coins, setCoinsState] = useState(() => readSweepsCoins());
+
+  useEffect(() => {
+    const sync = () => setCoinsState(readSweepsCoins());
+
+    window.addEventListener("storage", sync);
+    window.addEventListener("critter-cash-wallet-updated", sync);
+    document.addEventListener("visibilitychange", sync);
+
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("critter-cash-wallet-updated", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  const setCoins = useCallback((value: number | ((prev: number) => number)) => {
+    setCoinsState((prev) => {
+      const next = typeof value === "function" ? value(prev) : value;
+      const clamped = Math.max(0, Math.round(next));
+      writeSweepsCoins(clamped);
+      return clamped;
+    });
+  }, []);
+
+  return [coins, setCoins] as const;
+}
+
+export function useCoins() {
+  return useGoldCoins();
 }
