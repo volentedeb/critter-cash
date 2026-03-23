@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useCoins, readCoins } from "@/hooks/use-coins";
+import WalletBar from "@/components/WalletBar";
 import { BigWinOverlay, getBigWinLevel, type WinLevel } from "@/components/BigWinOverlay";
 import { soundManager } from "@/lib/sounds";
 import heroImg from "@assets/E65ED522-AC80-4EE0-82F4-76072B5A27D8_1773252304493.png";
@@ -313,7 +314,7 @@ function ReelColumn({
 // ── Main page ─────────────────────────────────────────────────
 export default function ChickenCoopPage() {
   const [, setLocation] = useLocation();
-  const [coins, setCoins]     = useCoins();
+  const [, setCoins]     = useCoins();
   const [bet, setBet]         = useState(10);
   const [win, setWin]         = useState(0);
   const [bigWinLevel, setBigWinLevel] = useState<WinLevel | null>(null);
@@ -595,7 +596,7 @@ export default function ChickenCoopPage() {
         <header className="coop-topbar">
           <button className="coop-icon-btn" data-testid="button-back" onClick={() => setLocation("/")}>←</button>
           <div className="coop-titlebar">Lobby</div>
-          <div className="coop-coin-pill" data-testid="text-coin-balance">🐾 {coins.toLocaleString()}</div>
+          <WalletBar />
           <button className="coop-icon-btn" data-testid="button-sound">🔊</button>
           <button className="coop-icon-btn" data-testid="button-shop">🛒</button>
         </header>

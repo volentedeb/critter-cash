@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useCoins, readCoins } from "@/hooks/use-coins";
+import WalletBar from "@/components/WalletBar";
 import { BigWinOverlay, getBigWinLevel, type WinLevel } from "@/components/BigWinOverlay";
 import { soundManager } from "@/lib/sounds";
 import heroImg from "@assets/generated_images/playful-puppies/hero-scene.png";
@@ -278,7 +279,7 @@ function ReelColumn({ col, numRows, finalSymbols, spinning, highlighted, isExpan
 export default function PlayfulPuppiesPage() {
   const [, setLocation] = useLocation();
 
-  const [coins, setCoins]             = useCoins();
+  const [, setCoins]             = useCoins();
   const [bet, setBet]                 = useState(10);
   const [win, setWin]                 = useState(0);
   const [bigWinLevel, setBigWinLevel] = useState<WinLevel | null>(null);
@@ -538,9 +539,7 @@ export default function PlayfulPuppiesPage() {
         <header className="pp-topbar">
           <button className="pp-back-btn" data-testid="button-back"
             onClick={() => setLocation("/")}>← Lobby</button>
-          <div className="pp-coin-pill" data-testid="text-coins">
-            🐾 {coins.toLocaleString()}
-          </div>
+          <WalletBar />
           <div className="pp-topbar-icons">
             <button className="pp-icon-btn" data-testid="button-sound"
               onClick={() => soundManager.toggleMute()}>🔊</button>

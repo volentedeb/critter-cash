@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useCoins, readCoins } from "@/hooks/use-coins";
+import WalletBar from "@/components/WalletBar";
 import { BigWinOverlay, getBigWinLevel, type WinLevel } from "@/components/BigWinOverlay";
 import heroImg    from "@assets/generated_images/monkey-jungle/game-bg.png";
 import jackpotArt from "@assets/generated_images/monkey-jungle/jackpot-art.png";
@@ -323,7 +324,7 @@ function ReelColumn({
 // ── Main page ─────────────────────────────────────────────────
 export default function MonkeyJunglePage() {
   const [, setLocation] = useLocation();
-  const [coins, setCoins]     = useCoins();
+  const [, setCoins]     = useCoins();
   const [bet, setBet]         = useState(10);
   const [win, setWin]         = useState(0);
   const [bigWinLevel, setBigWinLevel] = useState<WinLevel | null>(null);
@@ -552,7 +553,7 @@ export default function MonkeyJunglePage() {
         <header className="mj-topbar">
           <button className="mj-icon-btn" data-testid="button-back" onClick={() => setLocation("/")}>←</button>
           <div className="mj-titlebar">🐒 Monkey Jungle</div>
-          <div className="mj-coin-pill" data-testid="text-coin-balance">🐾 {coins.toLocaleString()}</div>
+          <WalletBar />
           <button className="mj-icon-btn" data-testid="button-sound" onClick={toggleMute}>{isMuted ? "🔇" : "🔊"}</button>
           <button className="mj-icon-btn" data-testid="button-shop" onClick={() => setLocation("/shop")}>🛒</button>
         </header>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useCoins, readCoins } from "@/hooks/use-coins";
+import WalletBar from "@/components/WalletBar";
 import { BigWinOverlay, getBigWinLevel, type WinLevel } from "@/components/BigWinOverlay";
 import { soundManager } from "@/lib/sounds";
 import { addSpin } from "@/lib/playerLevel";
@@ -290,7 +291,7 @@ function ReelColumn({
 // ── Main page ─────────────────────────────────────────────────
 export default function UnderTheSeaPage() {
   const [, setLocation] = useLocation();
-  const [coins, setCoins]           = useCoins();
+  const [, setCoins]           = useCoins();
   const [bet, setBet]               = useState(10);
   const [win, setWin]               = useState(0);
   const [bigWinLevel, setBigWinLevel] = useState<WinLevel | null>(null);
@@ -586,7 +587,7 @@ export default function UnderTheSeaPage() {
         <header className="uts-topbar">
           <button className="uts-icon-btn" data-testid="button-back" onClick={() => setLocation("/")}>←</button>
           <div className="uts-titlebar">🌊 UNDER THE SEA</div>
-          <div className="uts-coin-pill" data-testid="text-coin-balance">🐾 {coins.toLocaleString()}</div>
+          <WalletBar />
           <button className="uts-icon-btn" data-testid="button-sound" onClick={toggleMute}>{isMuted ? "🔇" : "🔊"}</button>
         </header>
 

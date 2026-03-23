@@ -7,8 +7,8 @@ import { getLevel, isUnderTheSeaUnlocked, UNDER_THE_SEA_UNLOCK_LEVEL } from "@/l
 import { Volume2, VolumeX, Lock } from "lucide-react";
 import { readFund, formatFund, FUND_KEY } from "@/lib/fund";
 import AvatarBadge from "@/components/AvatarBadge";
-import { useCoins } from "@/hooks/use-coins";
 import { BottomNav } from "@/components/BottomNav";
+import WalletBar from "@/components/WalletBar";
 
 type HitZone = {
   x1: number; y1: number; x2: number; y2: number;
@@ -33,7 +33,6 @@ export default function Lobby() {
   const [unlocked, setUnlocked]   = useState(false);
   const [level, setLevel]         = useState(1);
   const [fundAmount, setFundAmount] = useState<number>(readFund);
-  const [coins] = useCoins();
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
@@ -142,12 +141,7 @@ export default function Lobby() {
         </div>
 
         <div className="lobby-balance-bar">
-          <div className="lobby-balance-left">
-            <span className="lobby-balance-icon">🐾</span>
-            <span className="lobby-balance-amount" data-testid="text-lobby-balance">{coins.toLocaleString()}</span>
-            <span className="lobby-balance-label">TOKENS</span>
-          </div>
-
+          <WalletBar />
         </div>
 
         <div className="lobby-cards-row" style={{ marginTop: 0, background: "#1a0a02" }}>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useCoins, readCoins } from "@/hooks/use-coins";
+import WalletBar from "@/components/WalletBar";
 import { BigWinOverlay, getBigWinLevel, type WinLevel } from "@/components/BigWinOverlay";
 import heroImg from "@assets/831097A0-3360-4F1A-9BDB-5B5E85228613_1773244548835.png";
 import { soundManager } from "@/lib/sounds";
@@ -332,7 +333,7 @@ function BottomSheet({ open, onClose, title, children }: {
 // ── Main page ─────────────────────────────────────────────────
 export default function CoolCatsPage() {
   const [, setLocation] = useLocation();
-  const [coins, setCoins]   = useCoins();
+  const [, setCoins]   = useCoins();
   const [bet,   setBet]     = useState(10);
   const [win,   setWin]     = useState(0);
   const [bigWinLevel, setBigWinLevel] = useState<WinLevel | null>(null);
@@ -642,9 +643,7 @@ export default function CoolCatsPage() {
             onClick={() => { soundManager.playButtonClick(); setLocation("/"); }}>
             ← Lobby
           </button>
-          <div className="cc-coin-pill" data-testid="text-coin-balance">
-            <span>🐾</span>{coins.toLocaleString()}
-          </div>
+          <WalletBar />
           <div className="cc-top-icons">
             <button className="cc-icon-btn" data-testid="button-sound" onClick={toggleMute}>
               {isMuted ? "🔇" : "🔊"}
