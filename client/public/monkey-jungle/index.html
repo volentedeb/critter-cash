@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Monkey Jungle — Jackpots for Paws</title>
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+<!-- ── INTRO ─────────────────────────────────────── -->
+<div id="intro" style="position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:#0d2e15 url('assets/jungle-background.png') center bottom/auto 130% no-repeat;">
+  <div class="intro-inner" style="position:relative;z-index:1;">
+    <div class="logo-wrap">
+      <img src="assets/monkey-jungle-logo.png" alt="Monkey Jungle" class="game-logo" style="max-width:240px;width:80%;">
+    </div>
+    <button class="btn-enter" onclick="startGame()">🌿 ENTER JUNGLE 🌿</button>
+    <button class="btn-back-intro" onclick="goLobby()">← Back to Lobby</button>
+  </div>
+</div>
+
+<!-- ── GAME ───────────────────────────────────────── -->
+<div id="game" class="hidden">
+
+  <div class="game-header">
+    <button class="btn-lobby" onclick="goLobby()">← Lobby</button>
+    <div class="logo-wrap-sm">
+      <img src="assets/monkey-jungle-logo.png" alt="Monkey Jungle" class="game-logo-sm">
+    </div>
+    <div class="balance-pill">💰 <span id="balance">5000</span></div>
+  </div>
+
+  <!-- Reels -->
+  <div class="reel-frame">
+    <div id="reels"></div>
+  </div>
+
+  <!-- Banana Meter -->
+  <div class="meter-section">
+    <img src="assets/banana-meter.png" alt="Banana Hoard Meter" class="meter-img">
+    <div class="meter-track">
+      <div id="fill"></div>
+      <span id="meter-count">0 / 12</span>
+    </div>
+  </div>
+
+  <!-- Win flash -->
+  <div id="win-display" class="win-display hidden">+<span id="win-amount">0</span></div>
+
+  <!-- Message -->
+  <div id="message"></div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="bet-control">
+      <button class="btn-sm" onclick="changeBet(-5)">−</button>
+      <div class="bet-box">
+        <div class="bet-label">BET</div>
+        <div id="bet">25</div>
+      </div>
+      <button class="btn-sm" onclick="changeBet(5)">+</button>
+    </div>
+
+    <button id="spin-btn" class="spin-btn" onclick="doSpin()">
+      🌿 SPIN 🌿
+    </button>
+
+    <div class="free-box">
+      <div class="free-label">FREE</div>
+      <div id="free">0</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── BONUS OVERLAY ──────────────────────────────── -->
+<div id="bonus-overlay" class="hidden">
+  <div class="bonus-modal">
+    <h2 class="bonus-title">🍌 BANANA BONUS! 🍌</h2>
+    <p class="bonus-sub">Pick a chest to reveal your prize!</p>
+    <div id="bonusGrid"></div>
+    <div id="bonus-result" class="bonus-result hidden"></div>
+    <button id="bonus-close" class="btn-bonus-close hidden" onclick="closeBonus()">COLLECT & CONTINUE</button>
+  </div>
+</div>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>

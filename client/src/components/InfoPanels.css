@@ -1,0 +1,73 @@
+/* ── Shared info panel styles used by game pages ───────────── */
+
+.info-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  gap: 8px;
+}
+
+.info-row.info-header {
+  background: rgba(0, 0, 0, 0.55);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+
+.info-row span:first-child { color: rgba(255, 255, 255, 0.85); text-align: left; }
+.info-row span:last-child  { color: #FFE55C; font-weight: 700; text-align: right; white-space: nowrap; }
+
+.info-close {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.info-close:hover { background: rgba(255, 255, 255, 0.2); }
+
+.autospin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+
+.autospin-btn {
+  padding: 14px 8px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,200,0,0.25), rgba(255,120,0,0.15));
+  border: 2px solid rgba(255, 200, 0, 0.4);
+  color: #FFE55C;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.12s;
+}
+
+.autospin-btn:hover {
+  background: linear-gradient(135deg, rgba(255,200,0,0.45), rgba(255,120,0,0.3));
+  transform: scale(1.08);
+}

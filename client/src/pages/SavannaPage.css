@@ -1,0 +1,527 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #7a3200 0%, #3d1800 45%, #120800 100%);
+  color: #ffe8c0;
+}
+
+button { font-family: inherit; }
+
+.sv-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.sv-shell {
+  width: 100%;
+  max-width: 430px;
+  padding-bottom: 24px;
+}
+
+/* ── Topbar ─────────────────────────────────────────────────── */
+.sv-topbar {
+  display: grid;
+  grid-template-columns: 42px 1fr auto 42px 42px;
+  gap: 10px;
+  align-items: center;
+  background: linear-gradient(180deg, #2a1000 0%, #140800 100%);
+  border: 1px solid rgba(255, 160, 40, 0.25);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.sv-icon-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  color: #ffcc66;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sv-titlebar {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffd799;
+}
+
+.sv-coin-pill {
+  border-radius: 999px;
+  padding: 11px 14px;
+  background: rgba(255, 160, 40, 0.08);
+  border: 1px solid rgba(255, 160, 40, 0.35);
+  color: #ffaa22;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ── Jackpots — sliced hero image ───────────────────────────── */
+.sv-jackpots {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.sv-jp-card {
+  position: relative;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #080614;
+}
+
+.sv-jp-card.mini  { border: 1.5px solid #0099ff; animation: sv-mini-glow  3.2s ease-in-out infinite; }
+.sv-jp-card.minor { border: 1.5px solid #00cc55; animation: sv-minor-glow 2.9s ease-in-out infinite; }
+.sv-jp-card.major { border: 1.5px solid #ffaa00; animation: sv-major-glow 2.6s ease-in-out infinite; }
+.sv-jp-card.grand { border: 1.5px solid #cc44ff; animation: sv-grand-glow 2.3s ease-in-out infinite; }
+
+@keyframes sv-mini-glow  { 0%,100% { box-shadow: 0 0 8px rgba(0,140,255,0.4);  } 50% { box-shadow: 0 0 20px rgba(0,170,255,0.9); } }
+@keyframes sv-minor-glow { 0%,100% { box-shadow: 0 0 8px rgba(0,180,60,0.4);   } 50% { box-shadow: 0 0 20px rgba(0,220,80,0.9);  } }
+@keyframes sv-major-glow { 0%,100% { box-shadow: 0 0 9px rgba(220,150,0,0.45); } 50% { box-shadow: 0 0 24px rgba(255,190,0,0.95); } }
+@keyframes sv-grand-glow { 0%,100% { box-shadow: 0 0 10px rgba(170,40,255,0.45); } 50% { box-shadow: 0 0 26px rgba(210,60,255,0.95); } }
+
+.sv-jp-bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px 5px;
+}
+.sv-jp-bar span { font-size: 7px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; }
+.sv-jp-bar strong { font-size: clamp(10px, 2.8vw, 13px); font-weight: 900; display: inline-block; white-space: nowrap; line-height: 1; }
+.sv-jp-card.mini  .sv-jp-bar span { color: #55ccff; }
+.sv-jp-card.mini  .sv-jp-bar strong { color: #fff; text-shadow: 0 0 12px #00bbff; }
+.sv-jp-card.minor .sv-jp-bar span { color: #44ff88; }
+.sv-jp-card.minor .sv-jp-bar strong { color: #ccffdd; text-shadow: 0 0 12px #00ff66; }
+.sv-jp-card.major .sv-jp-bar span { color: #ffcc55; }
+.sv-jp-card.major .sv-jp-bar strong { color: #fff0aa; text-shadow: 0 0 14px #ffcc00; }
+.sv-jp-card.grand .sv-jp-bar span { color: #dd88ff; }
+.sv-jp-card.grand .sv-jp-bar strong { color: #ffccff; text-shadow: 0 0 16px #dd00ff; }
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.sv-hero {
+  margin-top: 4px;
+  margin-left: -12px;
+  margin-right: -12px;
+  position: relative;
+  line-height: 0;
+}
+
+.sv-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sv-hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 12px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.6) 0%, transparent 100%);
+  line-height: 1.2;
+}
+
+.sv-message {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffe084;
+  text-align: center;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+/* ── Machine ────────────────────────────────────────────────── */
+.sv-machine-wrap {
+  margin-top: 0;
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+.sv-machine {
+  background: linear-gradient(180deg, #c87820 0%, #a05800 20%, #7a3e00 80%, #c87820 100%);
+  border: 3px solid #e8a030;
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  padding: 10px 10px 8px;
+  box-shadow:
+    inset 0 2px 6px rgba(255,200,80,0.2),
+    inset 0 -3px 8px rgba(0,0,0,0.4),
+    0 8px 24px rgba(0,0,0,0.5);
+}
+
+.sv-reels-wrap {
+  display: flex;
+  gap: 3px;
+  background: #0e0408;
+  border-radius: 8px;
+  padding: 6px;
+  border: 2px solid rgba(232,160,48,0.4);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+  overflow: hidden;
+  height: 240px;
+}
+
+.sv-reel-viewport {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+}
+
+.sv-reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.sv-cell {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sv-sym-img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.sv-tag {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+  padding: 1px 5px;
+  pointer-events: none;
+}
+
+.sv-tag.wild {
+  background: linear-gradient(135deg, #d97c00, #ff9900);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(255,153,0,0.6);
+}
+
+.sv-tag.bonus {
+  background: linear-gradient(135deg, #8800cc, #cc44ff);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(200,80,255,0.6);
+}
+
+.sv-ways-banner {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #ffe084;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.25);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+/* ── Bonus strip (shields) ─────────────────────────────────── */
+.sv-bonus-strip {
+  margin-top: 14px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  padding: 0 12px;
+}
+
+.sv-shield {
+  width: 90px;
+  height: 78px;
+  background: linear-gradient(160deg, #d4800a 0%, #8a4c00 60%, #5c3000 100%);
+  border: 2px solid #e8a030;
+  border-radius: 12px 12px 16px 16px;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 3px rgba(255,200,80,0.25);
+}
+
+.sv-shield span {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffe084;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.sv-bonus-label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffd070;
+  margin-top: 8px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.sv-bonus-icons { margin-left: 6px; }
+
+/* ── Action row ─────────────────────────────────────────────── */
+.sv-action-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.sv-secondary-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.sv-secondary-btn {
+  background: linear-gradient(180deg, #2a1000 0%, #160800 100%);
+  border: 1px solid rgba(232, 160, 48, 0.35);
+  border-radius: 20px;
+  color: #ffd070;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 9px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.sv-secondary-btn:hover { background: linear-gradient(180deg, #3a1800 0%, #200e00 100%); }
+
+/* SPIN button — glowing blue orb like reference */
+.sv-spin-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid rgba(80,180,255,0.7);
+  background: radial-gradient(circle at 38% 35%, #4abcff 0%, #1478cc 40%, #0050aa 75%, #002060 100%);
+  box-shadow:
+    0 0 18px rgba(60,160,255,0.8),
+    0 0 40px rgba(40,120,255,0.4),
+    inset 0 2px 6px rgba(255,255,255,0.25);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+  flex-shrink: 0;
+}
+
+.sv-spin-btn:active { transform: scale(0.95); }
+
+.sv-spin-stop {
+  background: radial-gradient(circle at 38% 35%, #ff6060 0%, #cc1414 40%, #aa0000 75%, #600000 100%);
+  border-color: rgba(255,80,80,0.7);
+  box-shadow:
+    0 0 18px rgba(255,60,60,0.8),
+    0 0 40px rgba(255,40,40,0.4),
+    inset 0 2px 6px rgba(255,255,255,0.2);
+  animation: sv-pulse-stop 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes sv-pulse-stop {
+  from { box-shadow: 0 0 14px rgba(255,60,60,0.7), 0 0 32px rgba(255,40,40,0.3), inset 0 2px 6px rgba(255,255,255,0.2); }
+  to   { box-shadow: 0 0 28px rgba(255,60,60,1.0), 0 0 56px rgba(255,40,40,0.6), inset 0 2px 6px rgba(255,255,255,0.2); }
+}
+
+/* ── Bet row ────────────────────────────────────────────────── */
+.sv-bet-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #1e0c00 0%, #120800 100%);
+  border: 1px solid rgba(232,160,48,0.2);
+  border-radius: 20px;
+}
+
+.sv-bet-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(232,160,48,0.4);
+  background: rgba(232,160,48,0.08);
+  color: #ffcc66;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-bet-display, .sv-win-display {
+  flex: 1;
+  text-align: center;
+}
+
+.sv-bet-display span, .sv-win-display span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255,220,120,0.55);
+}
+
+.sv-bet-display strong, .sv-win-display strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffe084;
+}
+
+/* ── Free spin pill ─────────────────────────────────────────── */
+.sv-free-spin-pill {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffd070;
+  background: linear-gradient(90deg, rgba(200,120,0,0.18) 0%, rgba(255,160,0,0.10) 100%);
+  border: 1px solid rgba(232,160,48,0.35);
+  border-radius: 20px;
+  padding: 10px 20px;
+  letter-spacing: 0.1em;
+  animation: sv-glow-pill 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes sv-glow-pill {
+  from { box-shadow: 0 0 8px rgba(232,160,48,0.3); }
+  to   { box-shadow: 0 0 20px rgba(232,160,48,0.65); }
+}
+
+/* ── Bonus overlay ──────────────────────────────────────────── */
+.sv-bonus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.sv-bonus-panel {
+  background: linear-gradient(160deg, #2a1200 0%, #160a00 100%);
+  border: 2px solid #e8a030;
+  border-radius: 20px;
+  padding: 28px 24px;
+  width: min(340px, 90vw);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 40px rgba(232,160,48,0.25);
+}
+
+.sv-bonus-panel h2 {
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffd070;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 8px rgba(232,160,48,0.5);
+}
+
+.sv-bonus-panel p {
+  font-size: 14px;
+  color: #ffe8c0;
+  margin: 0 0 20px;
+}
+
+/* ── Lion Bonus image-based overlay ────────────────────── */
+.sv-lion-bonus-overlay {
+  background: none;
+}
+
+.sv-lion-bonus-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Invisible hit-zone buttons placed over the shield graphics in the art */
+.sv-lion-shield-row {
+  position: absolute;
+  top: 48%;
+  left: 5%;
+  right: 5%;
+  height: 22%;
+  display: flex;
+  gap: 3%;
+  align-items: stretch;
+}
+
+.sv-lion-shield-btn {
+  flex: 1;
+  background: transparent;
+  border: 3px solid transparent;
+  border-radius: 50% 50% 44% 44% / 60% 60% 40% 40%;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-lion-shield-btn:not(.sv-lion-shield-picked):hover {
+  background: rgba(255, 200, 0, 0.18);
+  border-color: rgba(255, 200, 0, 0.5);
+  box-shadow: 0 0 28px rgba(255, 180, 0, 0.5);
+}
+
+.sv-lion-shield-picked {
+  background: rgba(10, 5, 0, 0.72);
+  border-color: #ffd060;
+  box-shadow: 0 0 36px rgba(255, 180, 0, 0.7), inset 0 0 20px rgba(255, 140, 0, 0.2);
+}
+
+.sv-lion-reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #ffe060;
+  text-shadow: 0 0 20px rgba(255, 160, 0, 0.9), 0 2px 10px rgba(0,0,0,0.95);
+}
+
+.sv-lion-reward strong {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.sv-lion-reward span {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}

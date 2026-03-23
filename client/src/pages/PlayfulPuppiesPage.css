@@ -1,0 +1,672 @@
+/* ── Base ─────────────────────────────────────────────────── */
+.pp-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 8px 8px 4px;
+  background:
+    radial-gradient(ellipse at top, #0e1a2e 0%, #070d1a 55%, #030508 100%);
+}
+
+.pp-shell {
+  width: 100%;
+  max-width: 430px;
+  padding-bottom: 20px;
+}
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.pp-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #15092a 0%, #0a041a 100%);
+  border: 1px solid rgba(160,100,255,0.18);
+  border-radius: 16px;
+  padding: 7px 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+
+.pp-back-btn {
+  border: none;
+  background: transparent;
+  color: #c8a0ff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.pp-coin-pill {
+  flex: 1;
+  text-align: center;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgba(255,200,80,0.1);
+  border: 1px solid rgba(255,200,80,0.3);
+  color: #ffd060;
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.pp-topbar-icons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pp-icon-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  color: #c0a0e8;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Jackpots — sliced hero image ────────────────────────── */
+.pp-jackpots {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.pp-jp-card {
+  position: relative;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #080614;
+}
+
+.pp-jp-card.mini  { border: 1.5px solid #0099ff; animation: pp-mini-glow  3.2s ease-in-out infinite; }
+.pp-jp-card.minor { border: 1.5px solid #00cc55; animation: pp-minor-glow 2.9s ease-in-out infinite; }
+.pp-jp-card.major { border: 1.5px solid #ffaa00; animation: pp-major-glow 2.6s ease-in-out infinite; }
+.pp-jp-card.grand { border: 1.5px solid #cc44ff; animation: pp-grand-glow 2.3s ease-in-out infinite; }
+
+@keyframes pp-mini-glow  { 0%,100% { box-shadow: 0 0 8px rgba(0,140,255,0.4);  } 50% { box-shadow: 0 0 20px rgba(0,170,255,0.9); } }
+@keyframes pp-minor-glow { 0%,100% { box-shadow: 0 0 8px rgba(0,180,60,0.4);   } 50% { box-shadow: 0 0 20px rgba(0,220,80,0.9);  } }
+@keyframes pp-major-glow { 0%,100% { box-shadow: 0 0 9px rgba(220,150,0,0.45); } 50% { box-shadow: 0 0 24px rgba(255,190,0,0.95); } }
+@keyframes pp-grand-glow { 0%,100% { box-shadow: 0 0 10px rgba(170,40,255,0.45); } 50% { box-shadow: 0 0 26px rgba(210,60,255,0.95); } }
+
+.pp-jp-bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px 5px;
+}
+.pp-jp-bar span { font-size: 7px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; }
+.pp-jp-bar strong { font-size: clamp(10px, 2.8vw, 13px); font-weight: 900; display: inline-block; white-space: nowrap; line-height: 1; }
+.pp-jp-card.mini  .pp-jp-bar span { color: #55ccff; }
+.pp-jp-card.mini  .pp-jp-bar strong { color: #fff; text-shadow: 0 0 12px #00bbff; }
+.pp-jp-card.minor .pp-jp-bar span { color: #44ff88; }
+.pp-jp-card.minor .pp-jp-bar strong { color: #ccffdd; text-shadow: 0 0 12px #00ff66; }
+.pp-jp-card.major .pp-jp-bar span { color: #ffcc55; }
+.pp-jp-card.major .pp-jp-bar strong { color: #fff0aa; text-shadow: 0 0 14px #ffcc00; }
+.pp-jp-card.grand .pp-jp-bar span { color: #dd88ff; }
+.pp-jp-card.grand .pp-jp-bar strong { color: #ffccff; text-shadow: 0 0 16px #dd00ff; }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.pp-hero {
+  margin-top: 4px;
+  margin-left: -8px;
+  margin-right: -8px;
+  line-height: 0;
+}
+
+.pp-hero-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Machine ─────────────────────────────────────────────── */
+.pp-machine-wrap {
+  margin-top: 0;
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+.pp-machine {
+  padding: 10px 10px 8px;
+  border-radius: 0 0 24px 24px;
+  background:
+    linear-gradient(180deg, #e8961a 0%, #8a4f0e 28%, #6a3a08 68%, #c89020 100%);
+  box-shadow:
+    0 14px 30px rgba(0,0,0,0.5),
+    inset 0 4px 0 rgba(255,200,80,0.5),
+    inset 0 -2px 0 rgba(120,60,0,0.4),
+    inset 3px 0 0 rgba(255,220,120,0.25),
+    inset -3px 0 0 rgba(255,220,120,0.25);
+}
+
+/* 6-column reel grid — fixed 3 rows */
+.pp-reels {
+  display: flex;
+  gap: 3px;
+  align-items: stretch;
+  justify-content: center;
+  height: 258px; /* 3 × 82px cells + 6px gap × 2 + 6px top/bottom padding */
+  padding: 6px 5px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #180630 0%, #0a0218 100%);
+  border: 2px solid rgba(200,140,255,0.25);
+  box-shadow: inset 0 0 30px rgba(120,40,200,0.25);
+  overflow: hidden;
+}
+
+/* ── Reel column (Megaways) ──────────────────────────────── */
+.pp-reel-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+}
+
+.pp-reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.pp-cell {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at center, rgba(140,70,255,0.12), transparent 55%),
+    linear-gradient(180deg, #200a40 0%, #0d0320 100%);
+  border: 1px solid rgba(160,90,255,0.18);
+  margin-bottom: 3px;
+  transition: background 0.2s;
+}
+
+.pp-cell:last-child {
+  margin-bottom: 0;
+}
+
+.pp-cell-hot {
+  background:
+    radial-gradient(circle at center, rgba(255,210,60,0.35), transparent 50%),
+    linear-gradient(180deg, #3a1560 0%, #15063a 100%);
+  border-color: rgba(255,215,80,0.5);
+  box-shadow: 0 0 14px rgba(255,200,60,0.35);
+}
+
+.pp-cell-bonus {
+  background:
+    radial-gradient(circle at center, rgba(255,60,200,0.2), transparent 50%),
+    linear-gradient(180deg, #2a0636 0%, #110220 100%);
+  border-color: rgba(255,80,220,0.3);
+}
+
+.pp-cell-wild {
+  background:
+    radial-gradient(circle at center, rgba(255,160,0,0.2), transparent 50%),
+    linear-gradient(180deg, #281005 0%, #120804 100%);
+  border-color: rgba(255,160,0,0.3);
+}
+
+/* Expanding wild — smooth single-pass glow on the whole column */
+@keyframes pp-col-expand {
+  0%   { opacity: 0; }
+  28%  { opacity: 0.15; }           /* building up             */
+  38%  { opacity: 1; }              /* peak flash — hides swap */
+  52%  { opacity: 0.8; }            /* hold a beat             */
+  100% { opacity: 0; }              /* fade out cleanly        */
+}
+
+.pp-reel-viewport {
+  position: relative;
+}
+
+.pp-col-expanding::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, rgba(255,230,60,0.95) 0%, rgba(255,170,0,0.7) 45%, transparent 75%);
+  box-shadow: inset 0 0 30px rgba(255,200,0,0.6), 0 0 40px rgba(255,180,0,0.5);
+  pointer-events: none;
+  z-index: 10;
+  animation: pp-col-expand 2500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.pp-sym-img {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  display: block;
+}
+
+.pp-sym-emoji {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.pp-sym-tag {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 7px;
+  font-weight: 900;
+  font-style: normal;
+}
+
+.pp-sym-bonus {
+  background: #d417a8;
+  color: #fff;
+}
+
+.pp-sym-wild {
+  background: #f07a00;
+  color: #fff;
+}
+
+/* ── Ways banner ─────────────────────────────────────────── */
+.pp-ways-banner {
+  margin: 10px auto 2px;
+  width: fit-content;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #5a1680 0%, #2e0848 100%);
+  color: #ffd867;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: 2px solid rgba(200,140,255,0.3);
+  box-shadow: 0 0 14px rgba(180,80,255,0.3);
+}
+
+/* ── Bonus games panel ───────────────────────────────────── */
+.pp-bonus-games {
+  margin-top: 9px;
+  border-radius: 20px;
+  padding: 11px 12px 10px;
+  background: linear-gradient(180deg, #200d38 0%, #100620 100%);
+  border: 1px solid rgba(200,130,255,0.18);
+}
+
+.pp-bonus-panel-title {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #e8a8ff;
+  margin-bottom: 9px;
+}
+
+.pp-bonus-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pp-bonus-card {
+  border-radius: 14px;
+  padding: 10px 8px;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, rgba(200,80,255,0.15), transparent 50%),
+    linear-gradient(180deg, #3a1260 0%, #1a0830 100%);
+  border: 1px solid rgba(200,100,255,0.15);
+}
+
+.pp-bonus-card-icon {
+  font-size: 26px;
+}
+
+.pp-bonus-card-label {
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #f0c8ff;
+}
+
+/* ── Controls: stacked action buttons + spin button ─────── */
+.pp-controls {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.pp-secondary-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.pp-secondary-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 8px;
+  background: linear-gradient(180deg, #3a1560 0%, #1c0838 100%);
+  color: #e8b8ff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07);
+  transition: background 0.15s;
+  text-align: center;
+}
+
+.pp-secondary-btn:hover {
+  background: linear-gradient(180deg, #4a1e78 0%, #240e4a 100%);
+}
+
+/* ── Bet row ─────────────────────────────────────────────── */
+.pp-bet-row {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 48px;
+  gap: 8px;
+  align-items: center;
+}
+
+.pp-bet-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(180deg, #28103e 0%, #130620 100%);
+  color: #c88aff;
+  font-size: 26px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07);
+}
+
+.pp-bet-display,
+.pp-win-display {
+  border-radius: 16px;
+  padding: 11px 10px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(200,130,255,0.15);
+}
+
+.pp-bet-display span,
+.pp-win-display span {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  color: #a880cc;
+  letter-spacing: 0.1em;
+}
+
+.pp-bet-display strong,
+.pp-win-display strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 20px;
+  color: #e8b8ff;
+}
+
+/* ── Spin button ─────────────────────────────────────────── */
+.pp-spin-btn {
+  width: 118px;
+  height: 118px;
+  border-radius: 999px;
+  border: none;
+  background:
+    radial-gradient(circle at 35% 28%, #e8a0ff 0%, #a030f0 38%, #7010c8 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 4px rgba(180,60,255,0.5),
+    0 0 24px rgba(180,60,255,0.7),
+    0 14px 28px rgba(80,0,160,0.5),
+    inset 0 0 0 3px rgba(255,255,255,0.2);
+  transition: transform 0.12s;
+}
+
+.pp-spin-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.pp-spin-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.pp-spin-paw {
+  font-size: 22px;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(255,200,255,0.8));
+}
+
+.pp-spin-label {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.pp-spin-stop {
+  background:
+    radial-gradient(circle at 36% 30%, #ff9999 0%, #ef4444 42%, #b91c1c 100%) !important;
+  box-shadow:
+    0 0 0 4px rgba(239,68,68,0.35),
+    0 0 26px rgba(239,68,68,0.65),
+    0 8px 20px rgba(0,0,0,0.55) !important;
+  animation: ppStopPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes ppStopPulse {
+  from { box-shadow: 0 0 0 4px rgba(239,68,68,0.2), 0 0 16px rgba(239,68,68,0.4), 0 8px 20px rgba(0,0,0,0.55); }
+  to   { box-shadow: 0 0 0 6px rgba(239,68,68,0.5), 0 0 36px rgba(239,68,68,0.8), 0 8px 20px rgba(0,0,0,0.55); }
+}
+
+/* ── Free spin pill ──────────────────────────────────────── */
+.pp-free-spin-pill {
+  margin-top: 14px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 11px 16px;
+  background: linear-gradient(180deg, #8030d0 0%, #4a14a0 100%);
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  border: 2px solid rgba(200,140,255,0.4);
+  box-shadow: 0 0 18px rgba(140,60,255,0.4);
+}
+
+/* ── Bonus pick overlay ──────────────────────────────────── */
+.pp-bonus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,3,25,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.pp-bonus-pick-panel {
+  width: 100%;
+  max-width: 380px;
+  padding: 26px 22px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #3a0e60 0%, #1a0438 100%);
+  border: 2px solid #c070ff;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 40px rgba(180,60,255,0.3);
+}
+
+.pp-bonus-pick-panel h2 {
+  margin: 0;
+  font-size: 32px;
+  color: #ffd867;
+  text-shadow: 0 0 20px rgba(255,210,80,0.7);
+}
+
+.pp-bonus-pick-panel p {
+  margin: 8px 0 0;
+  color: #e8c8ff;
+  font-size: 14px;
+}
+
+.pp-pick-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.pp-pick-btn {
+  height: 90px;
+  border: none;
+  border-radius: 22px;
+  font-weight: 900;
+  font-size: 16px;
+  background: linear-gradient(180deg, #d060ff 0%, #8820d0 100%);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3), 0 0 14px rgba(180,60,255,0.4);
+  transition: transform 0.1s;
+}
+
+.pp-pick-btn:hover {
+  transform: scale(1.04);
+}
+
+.pp-bonus-note {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c8a0e8;
+}
+
+/* ── Puppy Bonus art overlay ─────────────────────────────── */
+.pp-puppy-bonus-overlay {
+  background: rgba(0,0,0,0.88);
+  padding: 0;
+  overflow: hidden;
+}
+
+.pp-puppy-bonus-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+}
+
+/* Three transparent hit-zones placed over the gift boxes */
+.pp-puppy-gift-row {
+  position: absolute;
+  top: 52%;
+  left: 4%;
+  right: 4%;
+  height: 28%;
+  display: flex;
+  flex-direction: row;
+  gap: 3%;
+  z-index: 2;
+}
+
+.pp-puppy-gift-btn {
+  flex: 1;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+}
+
+.pp-puppy-gift-btn:hover {
+  border-color: rgba(255,230,80,0.7);
+  background: rgba(255,210,50,0.12);
+}
+
+.pp-puppy-picked {
+  background: rgba(60,0,100,0.72) !important;
+  border-color: #ffd867 !important;
+  cursor: default;
+}
+
+.pp-puppy-reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  color: #ffd867;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+}
+
+.pp-puppy-reward strong {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.pp-puppy-reward span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+/* ── Responsive tweaks ───────────────────────────────────── */
+@media (max-width: 400px) {
+  .pp-jackpots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pp-logo {
+    font-size: 30px;
+  }
+  .pp-reels {
+    gap: 2px;
+    padding: 6px 4px;
+  }
+  .pp-cell {
+    height: 44px;
+  }
+  .pp-sym-img {
+    width: 34px;
+    height: 34px;
+  }
+  .pp-reel-viewport {
+    /* height inline will scale accordingly */
+  }
+  .pp-spin-btn {
+    width: 106px;
+    height: 106px;
+    font-size: 22px;
+  }
+}

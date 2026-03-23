@@ -1,0 +1,494 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fff8dc;
+  overflow: hidden;
+}
+
+/* Jungle waterfall fills the whole background (game screen) */
+body {
+  background: #0d2e15 url("assets/jungle-background.png") center center / cover no-repeat;
+}
+
+/* Light dark veil — just enough contrast, waterfall still visible */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 12, 5, 0.42);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hidden { display: none !important; }
+
+/* ── INTRO ───────────────────────────────────── */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #0d2e15 url("assets/jungle-background.png") center 70% / cover no-repeat;
+}
+
+.intro-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-logo {
+  max-width: 280px;
+  width: 90%;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 4px 14px rgba(0,0,0,0.7));
+}
+
+.intro-tagline {
+  color: #c5f5a0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.btn-enter {
+  padding: 14px 32px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffd700 0%, #c47c00 100%);
+  color: #2a1200;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.45), inset 0 2px 0 rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+
+.btn-back-intro {
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.08);
+  color: #c8f5a0;
+  border: 1px solid rgba(200,245,160,0.3);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* ── GAME — fills full screen, no scroll ────── */
+#game {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Header */
+.game-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: rgba(0,0,0,0.55);
+  border-bottom: 1px solid rgba(255,215,0,0.18);
+  height: 48px;
+  gap: 8px;
+}
+
+.btn-lobby {
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.08);
+  color: #ffd700;
+  border: 1px solid rgba(255,215,0,0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.game-logo-sm {
+  max-width: 140px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+}
+
+.balance-pill {
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,215,0,0.25);
+  border-radius: 20px;
+  padding: 4px 10px;
+  color: #ffd700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Reel panel — dark pane, NO reel-frame image (it had MONKEY JUNGLE text) */
+.reel-frame {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 7px;
+  display: flex;
+  align-items: stretch;
+  background: rgba(0,0,0,0.32);
+}
+
+#reels {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  background: rgba(0,0,0,0.48);
+  border: 1px solid rgba(255,215,0,0.15);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+/* Each column: clips the scrolling strip */
+.reel {
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+}
+
+/* Scrolling strip — moved via translateY() in JS */
+.reel-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Final symbol cells (data-col / data-row) — height set inline by JS */
+.cell {
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: rgba(8, 28, 12, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-sizing: border-box;
+}
+
+/* Random cells during spin — same look as .cell */
+.rand-cell {
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: rgba(8, 28, 12, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-sizing: border-box;
+}
+
+.symbol-image {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.symbol-fallback {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #fff3bf;
+}
+
+.cell.wild {
+  background: rgba(100,55,0,0.78);
+  border-color: rgba(255,215,0,0.5);
+  box-shadow: 0 0 7px rgba(255,200,0,0.4);
+}
+
+.cell.scatter {
+  background: rgba(35,0,90,0.78);
+  border-color: rgba(200,150,255,0.5);
+  box-shadow: 0 0 7px rgba(180,130,255,0.4);
+}
+
+.cell.flash {
+  animation: cellPop 0.38s ease 2;
+}
+
+@keyframes cellPop {
+  0%   { transform: scale(1);    filter: brightness(1); }
+  50%  { transform: scale(1.1);  filter: brightness(1.7); }
+  100% { transform: scale(1);    filter: brightness(1); }
+}
+
+/* Banana meter */
+.meter-section {
+  flex-shrink: 0;
+  padding: 4px 10px 5px;
+  background: rgba(0,0,0,0.5);
+  border-top: 1px solid rgba(255,215,0,0.1);
+}
+
+.meter-img {
+  width: auto;
+  max-height: 22px;
+  display: block;
+  margin: 0 auto 3px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 4px rgba(0,0,0,0.5));
+}
+
+.meter-track {
+  position: relative;
+  height: 16px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff8c00, #ffd700, #fff176);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+#meter-count {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: rgba(0,0,0,0.75);
+  pointer-events: none;
+}
+
+/* Win flash */
+.win-display {
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 0 18px rgba(255,215,0,0.9);
+  height: 30px;
+  line-height: 30px;
+  animation: winPulse 0.38s ease;
+}
+
+@keyframes winPulse {
+  0%   { transform: scale(0.5); opacity: 0; }
+  65%  { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* Message */
+#message {
+  flex-shrink: 0;
+  text-align: center;
+  height: 24px;
+  line-height: 24px;
+  font-size: 0.77rem;
+  color: #b8e898;
+  padding: 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Controls */
+.controls {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px 9px;
+  background: rgba(0,0,0,0.55);
+  border-top: 1px solid rgba(255,215,0,0.12);
+  height: 76px;
+  gap: 8px;
+}
+
+.bet-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(180deg, #4aab38, #2b6a1c);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+
+.bet-box { text-align: center; min-width: 40px; }
+.bet-label {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #88c060;
+  letter-spacing: 1px;
+}
+#bet {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffd700;
+}
+
+/* Spin button */
+.spin-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #ffd700;
+  background: linear-gradient(180deg, #4ecb24 0%, #1e7a0c 100%);
+  color: #fff8dc;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.1s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.spin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.spin-btn:not(:disabled):active { transform: scale(0.87); }
+
+.free-box { text-align: center; min-width: 40px; }
+.free-label {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #88c060;
+  letter-spacing: 1px;
+}
+#free {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #a8ff70;
+}
+
+/* ── BONUS OVERLAY ──────────────────────────── */
+#bonus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.bonus-modal {
+  background: linear-gradient(180deg, #1e5c28, #0d2e14);
+  border: 3px solid #ffd700;
+  border-radius: 22px;
+  padding: 20px 16px;
+  text-align: center;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,215,0,0.2);
+}
+
+.bonus-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #ffd700;
+  margin-bottom: 4px;
+}
+
+.bonus-sub {
+  color: #c5f5a0;
+  font-size: 0.84rem;
+  margin-bottom: 14px;
+}
+
+#bonusGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.bonus-chest {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s;
+}
+
+.bonus-chest img {
+  width: 100%;
+  max-width: 80px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5));
+}
+
+.bonus-chest:hover:not(:disabled) { transform: scale(1.08); }
+.bonus-chest:disabled { cursor: default; }
+
+.bonus-result {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #ffd700;
+  margin-bottom: 12px;
+}
+
+.btn-bonus-close {
+  padding: 11px 26px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  background: linear-gradient(180deg, #ffd700, #c47c00);
+  color: #2a1200;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Landscape — shrink further */
+@media (max-height: 580px) {
+  .cell { height: 34px; }
+  .game-header { height: 40px; }
+  .controls { height: 64px; padding: 5px 14px 7px; }
+  .spin-btn { width: 58px; height: 58px; font-size: 0.55rem; }
+  .win-display { height: 24px; line-height: 24px; font-size: 1.1rem; }
+  #message { height: 20px; line-height: 20px; }
+}

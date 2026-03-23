@@ -1,0 +1,249 @@
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0;
+  padding-bottom: 60px;
+  background: #1a0d06;
+  font-family: Arial, sans-serif;
+}
+
+.phone {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  border-radius: 28px 28px 0 0;
+  overflow: hidden;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* fixed footer nav bar */
+.lobby-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 0;
+  padding: 6px 8px;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  background: linear-gradient(135deg, #1a1208, #2a1e10);
+  border-top: 2px solid #d4af37;
+  z-index: 999;
+}
+
+.lobby-footer-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  color: #d4af37;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lobby-footer-btn:active {
+  color: #fff;
+}
+
+.lobby-footer-btn span {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* ── Image Card Row ─────────────────────────── */
+.lobby-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  padding: 0 6px 6px;
+  margin-top: 0;
+  background: #1a0d06;
+}
+
+/* Individual card */
+.lobby-img-card {
+  position: relative;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0a0a0a;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s;
+  aspect-ratio: 1 / 1.5;
+}
+
+.lobby-img-card:active { transform: scale(0.96); }
+
+.lobby-img-card--locked {
+  filter: brightness(0.65);
+  cursor: default;
+}
+
+.lobby-img-card--locked:active { transform: none; }
+
+/* Card image fills the full card, anchored to top */
+.lobby-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Gradient overlay at bottom covers lock/play baked into image */
+.lobby-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 42%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.95) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 12px;
+}
+
+/* PLAY button */
+.lobby-card-play {
+  display: inline-block;
+  background: linear-gradient(180deg, #ffd700 0%, #c47c00 100%);
+  color: #2a1200;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 8px 22px;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* Lock state */
+.lobby-card-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 2px;
+}
+
+.lobby-card-lock-text {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,215,100,0.9);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.lobby-card-prog-bar {
+  width: 80px;
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lobby-card-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffd700, #ffe970);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.lobby-card-spins {
+  font-size: 9px;
+  color: rgba(255,220,100,0.7);
+  letter-spacing: 0.03em;
+}
+
+/* ── Balance bar between screen art and game cards ──────────── */
+.lobby-balance-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #1c1005, #251508);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+.lobby-balance-left {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lobby-balance-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.lobby-balance-amount {
+  font-size: 22px;
+  font-weight: 900;
+  color: #FFD75A;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 10px rgba(255, 215, 90, 0.35);
+}
+
+.lobby-balance-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(212, 175, 55, 0.5);
+  letter-spacing: 0.12em;
+  font-family: monospace;
+  text-transform: uppercase;
+}
+
+
+/* ── Animal Rescue Fund dynamic overlay ──────────── */
+.fund-overlay {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(26px, 8.5vw, 46px);
+  font-weight: 900;
+  color: #FFD75A;
+  text-shadow:
+    0 0 14px rgba(255,215,90,0.9),
+    0 0 28px rgba(255,200,50,0.5),
+    0 2px 4px rgba(0,0,0,0.7);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+  font-family: Arial, sans-serif;
+}
+

@@ -1,0 +1,715 @@
+* { box-sizing: border-box; }
+
+.uts-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #020d1a 0%, #041428 50%, #051c38 100%);
+  font-family: Arial, sans-serif;
+}
+
+.uts-shell {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px 60px;
+}
+
+/* ── Top bar ─────────────────────────────────────────────── */
+.uts-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.uts-icon-btn {
+  background: rgba(0,150,255,0.15);
+  border: 1px solid rgba(0,200,255,0.3);
+  border-radius: 8px;
+  color: #7eeeff;
+  font-size: 16px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uts-titlebar {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #00e5ff;
+  text-shadow: 0 0 10px rgba(0,200,255,0.7);
+  text-transform: uppercase;
+}
+
+.uts-coin-pill {
+  background: linear-gradient(135deg, #0a2a4a, #0d3d6b);
+  border: 1px solid rgba(0,180,255,0.4);
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7eeeff;
+  white-space: nowrap;
+}
+
+/* ── Jackpots ─────────────────────────────────────────────── */
+/*
+ * Each card displays its own ¼-slice of the 1536×1024 art image.
+ * background-size: 400% → renders the image 4× the card width so
+ * background-position-x selects the correct quarter.
+ * background-position-y: 45% → shows the area that includes both
+ * the treasure chests (top) and the card label area (bottom).
+ * An opaque bar at the bottom covers the static text in the image
+ * and shows the live tier name + number instead.
+ */
+.uts-jackpots {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+/* ── Shared card shell ─────────────── */
+.uts-jp-card {
+  position: relative;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #080614;
+}
+
+.uts-jp-card.mini  { border: 1.5px solid #0099ff; animation: jp-mini-glow  3.2s ease-in-out infinite; }
+.uts-jp-card.minor { border: 1.5px solid #00cc55; animation: jp-minor-glow 2.9s ease-in-out infinite; }
+.uts-jp-card.major { border: 1.5px solid #ffaa00; animation: jp-major-glow 2.6s ease-in-out infinite; }
+.uts-jp-card.grand { border: 1.5px solid #cc44ff; animation: jp-grand-glow 2.3s ease-in-out infinite; }
+
+/* Pulsing neon glow per tier */
+@keyframes jp-mini-glow  {
+  0%,100% { box-shadow: 0 0 8px rgba(0,140,255,0.4);  }
+  50%     { box-shadow: 0 0 20px rgba(0,170,255,0.9); }
+}
+@keyframes jp-minor-glow {
+  0%,100% { box-shadow: 0 0 8px rgba(0,180,60,0.4);   }
+  50%     { box-shadow: 0 0 20px rgba(0,220,80,0.9);  }
+}
+@keyframes jp-major-glow {
+  0%,100% { box-shadow: 0 0 9px rgba(220,150,0,0.45); }
+  50%     { box-shadow: 0 0 24px rgba(255,190,0,0.95); }
+}
+@keyframes jp-grand-glow {
+  0%,100% { box-shadow: 0 0 10px rgba(170,40,255,0.45); }
+  50%     { box-shadow: 0 0 26px rgba(210,60,255,0.95); }
+}
+
+/* ── Live label bar — covers the static text in the image art ── */
+.uts-jp-bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px 5px;
+}
+
+.uts-jp-bar span {
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.uts-jp-bar strong {
+  font-size: clamp(10px, 2.8vw, 13px);
+  font-weight: 900;
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1;
+  animation: jp-tick 0.22s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes jp-tick {
+  0%   { transform: translateY(-5px) scale(1.08); opacity: 0.3; }
+  100% { transform: translateY(0)    scale(1);    opacity: 1; }
+}
+
+/* Per-tier colors for the bar text */
+.uts-jp-card.mini  .uts-jp-bar span { color: #55ccff; }
+.uts-jp-card.mini  .uts-jp-bar strong { color: #ffffff; text-shadow: 0 0 12px #00bbff, 0 0 4px #0055ff; }
+
+.uts-jp-card.minor .uts-jp-bar span { color: #44ff88; }
+.uts-jp-card.minor .uts-jp-bar strong { color: #ccffdd; text-shadow: 0 0 12px #00ff66, 0 0 4px #00aa44; }
+
+.uts-jp-card.major .uts-jp-bar span { color: #ffcc55; }
+.uts-jp-card.major .uts-jp-bar strong { color: #fff0aa; text-shadow: 0 0 14px #ffcc00, 0 0 5px #cc8800; }
+
+.uts-jp-card.grand .uts-jp-bar span { color: #dd88ff; }
+.uts-jp-card.grand .uts-jp-bar strong { color: #ffccff; text-shadow: 0 0 16px #dd00ff, 0 0 6px #8800cc; }
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.uts-hero {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-left: -2px;
+  margin-right: -2px;
+  line-height: 0;
+}
+
+.uts-hero-img {
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+
+.uts-hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(0deg, rgba(0,20,50,0.85) 0%, transparent 100%);
+  padding: 8px 12px;
+  line-height: 1.2;
+}
+
+.uts-message {
+  color: #7eeeff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+/* ── Machine ─────────────────────────────────────────────── */
+.uts-machine-wrap {
+  padding: 0 2px;
+}
+
+.uts-machine {
+  background: linear-gradient(135deg, #06244a, #08326a);
+  border-radius: 16px;
+  border: 2px solid rgba(0,180,255,0.5);
+  box-shadow:
+    0 0 20px rgba(0,150,255,0.2),
+    inset 0 0 20px rgba(0,0,0,0.4);
+  padding: 4px 4px 3px;
+}
+
+.uts-reels-wrap {
+  display: flex;
+  gap: 2px;
+  background: #010c1a;
+  border-radius: 8px;
+  padding: 3px;
+  border: 1px solid rgba(0,180,255,0.3);
+  overflow: hidden;
+  height: 192px;
+}
+
+.uts-reel-viewport {
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+}
+
+.uts-reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.uts-cell {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.uts-sym-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0,180,255,0.4));
+}
+
+.uts-tag {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+  padding: 1px 5px;
+  pointer-events: none;
+}
+
+.uts-tag.wild {
+  background: linear-gradient(135deg, #0060cc, #00a8ff);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.uts-tag.bonus {
+  background: linear-gradient(135deg, #800080, #cc00cc);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.uts-ways-banner {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #00e5ff;
+  padding: 4px 0 2px;
+  text-shadow: 0 0 8px rgba(0,200,255,0.5);
+}
+
+/* ── Bonus strip ────────────────────────────────────────── */
+.uts-bonus-strip {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.uts-bubble {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(100,220,255,0.3), rgba(0,80,180,0.6));
+  border: 2px solid rgba(100,200,255,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: rgba(200,240,255,0.8);
+  box-shadow: 0 0 10px rgba(0,180,255,0.3), inset 0 0 6px rgba(100,220,255,0.1);
+}
+
+.uts-bonus-label {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(100,200,255,0.7);
+  text-transform: uppercase;
+}
+
+.uts-bonus-icons { font-size: 12px; }
+
+/* ── Action row ─────────────────────────────────────────── */
+.uts-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.uts-secondary-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.uts-secondary-btn {
+  background: linear-gradient(135deg, #051830, #082448);
+  border: 1px solid rgba(0,180,255,0.35);
+  border-radius: 10px;
+  color: #5ac8fa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 9px 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.uts-secondary-btn:active {
+  background: linear-gradient(135deg, #082448, #0d3060);
+  border-color: rgba(0,200,255,0.6);
+}
+
+.uts-spin-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #22dd44, #00aa22 60%, #007a18);
+  border: 3px solid #00ff55;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow:
+    0 0 20px rgba(0,220,80,0.6),
+    0 0 40px rgba(0,180,60,0.3),
+    inset 0 2px 6px rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.uts-spin-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  box-shadow: 0 0 12px rgba(0,220,80,0.4);
+}
+
+.uts-spin-btn.uts-spin-stop {
+  background: radial-gradient(circle at 40% 35%, #dd4422, #aa2200 60%, #7a1800);
+  border-color: #ff5533;
+  box-shadow:
+    0 0 20px rgba(220,80,0,0.6),
+    0 0 40px rgba(180,50,0,0.3),
+    inset 0 2px 6px rgba(255,255,255,0.2);
+}
+
+/* ── Bet row ─────────────────────────────────────────────── */
+.uts-bet-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.uts-bet-btn {
+  background: linear-gradient(135deg, #051830, #082448);
+  border: 1px solid rgba(0,180,255,0.4);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: #5ac8fa;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uts-bet-display, .uts-win-display {
+  flex: 1;
+  background: linear-gradient(135deg, #040f20, #060c18);
+  border: 1px solid rgba(0,180,255,0.25);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.uts-bet-display span, .uts-win-display span {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(100,200,255,0.6);
+  text-transform: uppercase;
+}
+
+.uts-bet-display strong, .uts-win-display strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #7eeeff;
+}
+
+/* ── Pills & toasts ─────────────────────────────────────── */
+.uts-free-spin-pill {
+  text-align: center;
+  background: linear-gradient(135deg, #0a2060, #0d30a0);
+  border: 1px solid rgba(0,180,255,0.5);
+  border-radius: 20px;
+  padding: 6px 16px;
+  color: #7eeeff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  animation: pulse-blue 1.5s infinite;
+}
+
+@keyframes pulse-blue {
+  0%, 100% { box-shadow: 0 0 8px rgba(0,180,255,0.3); }
+  50%       { box-shadow: 0 0 18px rgba(0,180,255,0.7); }
+}
+
+.uts-level-toast {
+  text-align: center;
+  background: linear-gradient(135deg, #1a0050, #2a0080);
+  border: 2px solid rgba(150,80,255,0.7);
+  border-radius: 12px;
+  padding: 10px 16px;
+  color: #cf9fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  animation: pop-in 0.3s ease-out;
+  text-shadow: 0 0 8px rgba(150,80,255,0.6);
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Bonus overlay ──────────────────────────────────────── */
+.uts-bonus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 10, 30, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.uts-bonus-panel {
+  background: linear-gradient(160deg, #061838, #0d2860);
+  border: 2px solid rgba(0,200,255,0.5);
+  border-radius: 20px;
+  padding: 24px 20px;
+  width: 90%;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(0,150,255,0.3);
+}
+
+.uts-bonus-panel h2 {
+  color: #00e5ff;
+  font-size: 20px;
+  font-weight: 900;
+  margin: 0 0 6px;
+  text-shadow: 0 0 12px rgba(0,200,255,0.6);
+}
+
+.uts-bonus-panel p {
+  color: rgba(150,220,255,0.8);
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+
+.uts-bubble-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.uts-bubble-pick {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(100,220,255,0.4), rgba(0,80,200,0.7));
+  border: 2px solid rgba(100,200,255,0.6);
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-shadow: 0 0 16px rgba(0,180,255,0.4);
+}
+
+.uts-bubble-pick:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 24px rgba(0,200,255,0.6);
+}
+
+.uts-bubble-pick:active {
+  font-size: 13px;
+  font-weight: 900;
+  color: #7eeeff;
+  background: radial-gradient(circle at 35% 35%, rgba(0,150,255,0.5), rgba(0,60,180,0.8));
+}
+
+.uts-bonus-note {
+  color: rgba(100,180,255,0.6);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* ── Shell pick game ───────────────────────────────────────── */
+.uts-shell-panel {
+  border-color: rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 40px rgba(255, 180, 0, 0.25);
+}
+
+.uts-shell-panel h2 {
+  color: #ffd700;
+  text-shadow: 0 0 12px rgba(255, 200, 0, 0.6);
+}
+
+.uts-shell-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.uts-shell-pick {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(255, 200, 80, 0.35), rgba(120, 60, 0, 0.7));
+  border: 2px solid rgba(255, 200, 60, 0.55);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 18px rgba(255, 180, 0, 0.35);
+}
+
+.uts-shell-pick:not(:disabled):hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 28px rgba(255, 210, 0, 0.6);
+}
+
+.uts-shell-pick:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+.uts-shell-pick.uts-shell-revealed {
+  background: radial-gradient(circle at 40% 35%, rgba(255, 230, 100, 0.5), rgba(180, 100, 0, 0.8));
+  border-color: #ffd700;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+  animation: shell-pop 0.35s ease-out;
+}
+
+@keyframes shell-pop {
+  0%   { transform: scale(0.8); opacity: 0.4; }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.uts-shell-icon {
+  font-size: 36px;
+}
+
+.uts-shell-coins {
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255,200,0,0.8);
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ── Info panels (paytable / bonus info / free spins) ──────── */
+.uts-info-panel {
+  max-height: 80vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.uts-info-panel h2 {
+  text-align: center;
+  color: #00e5ff;
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 10px;
+  text-shadow: 0 0 10px rgba(0,200,255,0.5);
+}
+
+.uts-info-highlight {
+  background: rgba(0,180,255,0.12);
+  border: 1px solid rgba(0,200,255,0.3);
+  border-radius: 8px;
+  color: #7eeeff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.uts-info-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 14px;
+  border: 1px solid rgba(0,180,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.uts-info-row-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  font-size: 11px;
+  color: rgba(180,230,255,0.9);
+  border-bottom: 1px solid rgba(0,180,255,0.1);
+}
+
+.uts-info-row-item:last-child { border-bottom: none; }
+
+.uts-info-row-item span:last-child {
+  text-align: right;
+  color: #7eeeff;
+  font-weight: 700;
+}
+
+.uts-info-header {
+  background: rgba(0,100,180,0.25);
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.06em;
+  color: rgba(100,200,255,0.6) !important;
+  text-transform: uppercase;
+}
+
+.uts-info-header span:last-child {
+  color: rgba(100,200,255,0.6) !important;
+}
+
+.uts-info-close {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #051830, #0a2850);
+  border: 1px solid rgba(0,180,255,0.4);
+  border-radius: 10px;
+  color: #5ac8fa;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.uts-info-close:active {
+  background: linear-gradient(135deg, #0a2850, #102e60);
+}

@@ -1,0 +1,662 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top, #6b2d08 0%, #351507 45%, #140904 100%);
+  color: #fff5dd;
+}
+
+button {
+  font-family: inherit;
+}
+
+.coop-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.coop-shell {
+  width: 100%;
+  max-width: 430px;
+  padding-bottom: 24px;
+}
+
+.coop-topbar {
+  display: grid;
+  grid-template-columns: 42px 1fr auto 42px 42px;
+  gap: 10px;
+  align-items: center;
+  background: linear-gradient(180deg, #2a1408 0%, #160b05 100%);
+  border: 1px solid rgba(239, 181, 76, 0.25);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.coop-icon-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  color: #f1d68a;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.coop-titlebar {
+  font-size: 16px;
+  font-weight: 800;
+  color: #f3e2bf;
+}
+
+.coop-coin-pill {
+  border-radius: 999px;
+  padding: 11px 14px;
+  background: rgba(255, 203, 88, 0.08);
+  border: 1px solid rgba(255, 203, 88, 0.35);
+  color: #f3b93e;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.coop-jackpots {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.coop-jp-card {
+  position: relative;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #080614;
+}
+
+.coop-jp-card.mini  { border: 1.5px solid #0099ff; animation: coop-mini-glow  3.2s ease-in-out infinite; }
+.coop-jp-card.minor { border: 1.5px solid #00cc55; animation: coop-minor-glow 2.9s ease-in-out infinite; }
+.coop-jp-card.major { border: 1.5px solid #ffaa00; animation: coop-major-glow 2.6s ease-in-out infinite; }
+.coop-jp-card.grand { border: 1.5px solid #cc44ff; animation: coop-grand-glow 2.3s ease-in-out infinite; }
+
+@keyframes coop-mini-glow  { 0%,100% { box-shadow: 0 0 8px rgba(0,140,255,0.4);  } 50% { box-shadow: 0 0 20px rgba(0,170,255,0.9); } }
+@keyframes coop-minor-glow { 0%,100% { box-shadow: 0 0 8px rgba(0,180,60,0.4);   } 50% { box-shadow: 0 0 20px rgba(0,220,80,0.9);  } }
+@keyframes coop-major-glow { 0%,100% { box-shadow: 0 0 9px rgba(220,150,0,0.45); } 50% { box-shadow: 0 0 24px rgba(255,190,0,0.95); } }
+@keyframes coop-grand-glow { 0%,100% { box-shadow: 0 0 10px rgba(170,40,255,0.45); } 50% { box-shadow: 0 0 26px rgba(210,60,255,0.95); } }
+
+.coop-jp-bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 3px 5px;
+}
+.coop-jp-bar span { font-size: 7px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1; }
+.coop-jp-bar strong { font-size: clamp(10px, 2.8vw, 13px); font-weight: 900; display: inline-block; white-space: nowrap; line-height: 1; }
+.coop-jp-card.mini  .coop-jp-bar span { color: #55ccff; }
+.coop-jp-card.mini  .coop-jp-bar strong { color: #fff; text-shadow: 0 0 12px #00bbff; }
+.coop-jp-card.minor .coop-jp-bar span { color: #44ff88; }
+.coop-jp-card.minor .coop-jp-bar strong { color: #ccffdd; text-shadow: 0 0 12px #00ff66; }
+.coop-jp-card.major .coop-jp-bar span { color: #ffcc55; }
+.coop-jp-card.major .coop-jp-bar strong { color: #fff0aa; text-shadow: 0 0 14px #ffcc00; }
+.coop-jp-card.grand .coop-jp-bar span { color: #dd88ff; }
+.coop-jp-card.grand .coop-jp-bar strong { color: #ffccff; text-shadow: 0 0 16px #dd00ff; }
+
+.coop-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.coop-hero-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  max-height: 210px;
+  object-position: center 22%;
+}
+
+.coop-hero-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 10px 16px 8px;
+  background: linear-gradient(0deg, rgba(8,3,0,0.85) 0%, transparent 100%);
+  text-align: center;
+}
+
+.coop-message {
+  display: inline-block;
+  margin: 0;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #ffe2ab;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.coop-machine-wrap {
+  margin-top: 14px;
+}
+
+.coop-machine {
+  padding: 14px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #f2b444 0%, #925510 45%, #f0ca68 100%);
+  box-shadow:
+    0 18px 28px rgba(0,0,0,0.26),
+    inset 0 0 0 2px rgba(255,244,204,0.35);
+}
+
+/* ── REEL LAYOUT — scroll-strip (same engine as Cool Cats) ── */
+.coop-reels-wrap {
+  display: flex;
+  flex-direction: row;
+  border-radius: 15px 15px 0 0;
+  background: linear-gradient(180deg, #1c0e07 0%, #100804 100%);
+  border: 1px solid rgba(255,210,80,0.15);
+  border-bottom: none;
+  overflow: hidden;
+}
+
+.coop-reel-viewport {
+  flex: 1;
+  height: 228px;       /* 3 × 76px */
+  overflow: hidden;
+  position: relative;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.coop-reel-viewport:last-child { border-right: none; }
+
+.coop-reel-strip {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  will-change: transform;
+}
+
+.coop-cell {
+  position: relative;
+  height: 76px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background:
+    radial-gradient(circle at center, rgba(255, 153, 64, 0.12), transparent 50%),
+    linear-gradient(180deg, #2b170c 0%, #100804 100%);
+  overflow: hidden;
+  padding: 4px;
+}
+
+.coop-sym-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(255, 200, 80, 0.3));
+}
+
+.symbol-tag {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 900;
+  font-style: normal;
+}
+.symbol-tag.bonus { background: #a33cff; color: white; }
+.symbol-tag.wild  { background: #ff9a22; color: white; }
+
+.ways-banner {
+  margin: 10px auto 0;
+  width: fit-content;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7b2d15 0%, #471609 100%);
+  color: #ffd867;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: 2px solid rgba(255,220,120,0.25);
+}
+
+.bonus-strip {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.bonus-orb {
+  height: 86px;
+  border-radius: 50% 50% 46% 46%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background:
+    radial-gradient(ellipse at 38% 28%, rgba(255, 240, 160, 0.55) 0%, transparent 44%),
+    radial-gradient(ellipse at center 70%, rgba(255, 140, 0, 0.4) 0%, transparent 65%),
+    linear-gradient(180deg, #d4820a 0%, #7c3e00 55%, #3a1900 100%);
+  border: 2px solid rgba(255, 215, 80, 0.55);
+  box-shadow:
+    0 0 22px rgba(255, 160, 20, 0.55),
+    0 0 8px rgba(255, 200, 60, 0.35),
+    inset 0 2px 6px rgba(255, 240, 140, 0.2);
+}
+
+.bonus-orb span {
+  font-size: 34px;
+  font-weight: 900;
+  color: #fff5c0;
+  text-shadow: 0 0 12px rgba(255, 200, 60, 0.9), 0 2px 4px rgba(0,0,0,0.6);
+  line-height: 1;
+}
+
+.bonus-label {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffcf5f;
+  letter-spacing: 0.04em;
+}
+
+.bonus-label-icons {
+  margin-left: 6px;
+  font-size: 14px;
+}
+
+.coop-action-row {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 118px;
+  gap: 12px;
+  align-items: center;
+}
+
+.coop-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.secondary-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 8px;
+  background: linear-gradient(180deg, #3a1560 0%, #1e0a35 100%);
+  color: #d8b4fe;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 1px rgba(160,100,255,0.18);
+}
+
+.secondary-btn:first-child {
+  background: linear-gradient(180deg, #c47a10 0%, #6b3b06 100%);
+  color: #ffe8a0;
+  box-shadow: inset 0 0 0 1px rgba(255,200,80,0.2);
+}
+
+.coop-bet-row {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 52px 1fr 1fr 52px;
+  gap: 10px;
+  align-items: center;
+  background: linear-gradient(180deg, #1e0e07 0%, #100804 100%);
+  border-radius: 20px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.bet-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(180deg, #2b1309 0%, #130804 100%);
+  color: #f3c84e;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07);
+}
+
+.bet-display,
+.win-display {
+  border-radius: 18px;
+  padding: 13px 14px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.bet-display span,
+.win-display span {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  color: #c9b08b;
+  letter-spacing: 0.12em;
+}
+
+.bet-display strong,
+.win-display strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+  color: #ffd35c;
+}
+
+.spin-btn {
+  width: 118px;
+  height: 118px;
+  border-radius: 999px;
+  border: none;
+  background:
+    radial-gradient(circle at 35% 30%, #fff0b8 0%, #ffca52 45%, #f59e0b 100%);
+  color: #3c1c00;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  box-shadow:
+    0 18px 26px rgba(173, 81, 11, 0.35),
+    inset 0 0 0 4px rgba(255,255,255,0.35);
+}
+
+.spin-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.spin-btn-stop {
+  background: radial-gradient(circle at 36% 30%, #ff9999 0%, #ef4444 42%, #b91c1c 100%) !important;
+  color: #fff !important;
+  box-shadow:
+    0 0 0 4px rgba(239,68,68,0.35),
+    0 0 26px rgba(239,68,68,0.65),
+    0 8px 20px rgba(0,0,0,0.55) !important;
+  animation: coopStopPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes coopStopPulse {
+  from { box-shadow: 0 0 0 4px rgba(239,68,68,0.2), 0 0 16px rgba(239,68,68,0.4), 0 8px 20px rgba(0,0,0,0.55); }
+  to   { box-shadow: 0 0 0 6px rgba(239,68,68,0.5), 0 0 36px rgba(239,68,68,0.8), 0 8px 20px rgba(0,0,0,0.55); }
+}
+
+.free-spin-pill {
+  margin-top: 16px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #ffcb53 0%, #de8c17 100%);
+  color: #3c1d00;
+  font-weight: 900;
+}
+
+.bonus-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 8, 2, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.bonus-panel {
+  width: 100%;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #7b3113 0%, #341208 100%);
+  border: 2px solid #f0bf58;
+  color: white;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.bonus-panel h2 {
+  margin: 0;
+  color: #ffd56c;
+  font-size: 30px;
+}
+
+.bonus-panel p {
+  margin: 10px 0 0;
+  color: #ffe7b6;
+}
+
+.egg-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.egg-pick {
+  height: 88px;
+  border: none;
+  border-radius: 22px;
+  font-weight: 900;
+  font-size: 18px;
+  background: linear-gradient(180deg, #ffcf61 0%, #d68617 100%);
+  color: #4a2200;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+.bonus-note {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #ffe6b3;
+}
+
+@media (max-width: 420px) {
+  .coop-jackpots {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .coop-action-row {
+    grid-template-columns: 1fr 104px;
+    gap: 10px;
+  }
+
+  .spin-btn {
+    width: 104px;
+    height: 104px;
+  }
+
+  .coop-bet-row {
+    grid-template-columns: 52px 1fr 1fr 52px;
+  }
+}
+
+/* ── Cascade overlay (Falling Tile Bonus) ───────────────── */
+.coop-cascade-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: row;
+  z-index: 5;
+  background: linear-gradient(180deg, #1c0e07 0%, #100804 100%);
+  border-radius: 15px 15px 0 0;
+}
+
+.coop-cascade-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  overflow: hidden;
+}
+.coop-cascade-col:last-child { border-right: none; }
+
+.coop-cascade-cell {
+  flex: 0 0 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background:
+    radial-gradient(circle at center, rgba(255,153,64,0.12), transparent 50%),
+    linear-gradient(180deg, #2b170c 0%, #100804 100%);
+}
+
+.coop-cascade-cell img {
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+/* ── Cascade animations ─────────────────────────────────── */
+@keyframes cc-flash-anim {
+  0%, 100% { box-shadow: none; background-color: transparent; }
+  40%  { box-shadow: 0 0 0 3px rgba(255,220,50,0.8), inset 0 0 18px rgba(255,200,0,0.45); background-color: rgba(255,220,60,0.2); }
+}
+
+@keyframes cc-remove-anim {
+  0%   { transform: scale(1); opacity: 1; }
+  60%  { transform: scale(0.15) rotate(20deg); opacity: 0.6; }
+  100% { transform: scale(0) rotate(25deg); opacity: 0; }
+}
+
+@keyframes cc-empty-glow {
+  0%   { box-shadow: inset 0 0 12px rgba(255,200,0,0.0); background-color: rgba(255,185,0,0); }
+  30%  { box-shadow: inset 0 0 22px rgba(255,200,0,0.45); background-color: rgba(255,185,0,0.12); }
+  100% { box-shadow: inset 0 0 10px rgba(255,200,0,0.15); background-color: rgba(255,185,0,0.05); }
+}
+
+@keyframes cc-sparkle-out {
+  0%   { opacity: 1;   transform: scale(1.2); }
+  100% { opacity: 0;   transform: scale(0.5) translateY(-8px); }
+}
+
+@keyframes cc-fall-anim {
+  0%   { transform: translateY(-80px); opacity: 0; }
+  60%  { transform: translateY(6px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.cc-cell-flash {
+  animation: cc-flash-anim 0.25s ease-in-out infinite;
+}
+
+/* The cell itself glows golden — clearly "collected", not broken */
+.cc-cell-empty {
+  animation: cc-empty-glow 0.55s ease-out 0.08s forwards;
+}
+
+/* The symbol image spins out */
+.cc-cell-empty img {
+  pointer-events: none;
+  animation: cc-remove-anim 0.22s ease-in forwards;
+}
+
+/* A coin emoji bursts from the cell briefly to signal collection */
+.cc-cell-empty::after {
+  content: '🪙';
+  position: absolute;
+  font-size: 22px;
+  opacity: 0;
+  pointer-events: none;
+  animation: cc-sparkle-out 0.45s ease-out 0.12s forwards;
+}
+
+.cc-cell-fall img {
+  animation: cc-fall-anim 0.4s cubic-bezier(0.22, 0.68, 0.4, 1.2) forwards;
+}
+
+/* ── Egg Bonus full-screen art overlay ──────────────────── */
+.coop-egg-bonus-overlay {
+  background: none;
+}
+
+.coop-egg-bonus-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Three invisible hit-zones over the golden egg nests in the art */
+.coop-egg-btn-row {
+  position: absolute;
+  top: 60%;
+  left: 4%;
+  right: 4%;
+  height: 22%;
+  display: flex;
+  gap: 3%;
+  align-items: stretch;
+}
+
+.coop-egg-btn {
+  flex: 1;
+  background: transparent;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coop-egg-btn:not(.coop-egg-picked):hover {
+  background: rgba(255, 180, 0, 0.18);
+  border-color: rgba(255, 200, 0, 0.5);
+  box-shadow: 0 0 30px rgba(255, 160, 0, 0.6);
+}
+
+.coop-egg-picked {
+  background: rgba(10, 5, 0, 0.72);
+  border-color: #ffd060;
+  box-shadow: 0 0 36px rgba(255, 180, 0, 0.8), inset 0 0 20px rgba(255, 140, 0, 0.2);
+  border-radius: 50%;
+}
+
+.coop-egg-reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #ffe060;
+  text-shadow: 0 0 20px rgba(255, 160, 0, 0.9), 0 2px 10px rgba(0,0,0,0.95);
+}
+
+.coop-egg-reward strong {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.coop-egg-reward span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}

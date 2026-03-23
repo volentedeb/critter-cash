@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+
+# Large binary asset folders — stored on Replit disk, not in git
+attached_assets/
+client/public/images/
