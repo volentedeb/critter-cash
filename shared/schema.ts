@@ -1,4 +1,13 @@
-import { pgTable, text, integer, serial, timestamp, jsonb, boolean, uniqueIndex } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  text,
+  integer,
+  serial,
+  timestamp,
+  jsonb,
+  boolean,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -36,14 +45,21 @@ export const spinHistory = pgTable("spin_history", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const animalCollection = pgTable("animal_collection", {
-  id: serial("id").primaryKey(),
-  playerId: integer("player_id").notNull(),
-  animalId: text("animal_id").notNull(),
-  unlockedAt: timestamp("unlocked_at").defaultNow(),
-}, (table) => ({
-  uniquePlayerAnimal: uniqueIndex("unique_player_animal").on(table.playerId, table.animalId),
-}));
+export const animalCollection = pgTable(
+  "animal_collection",
+  {
+    id: serial("id").primaryKey(),
+    playerId: integer("player_id").notNull(),
+    animalId: text("animal_id").notNull(),
+    unlockedAt: timestamp("unlocked_at").defaultNow(),
+  },
+  (table) => ({
+    uniquePlayerAnimal: uniqueIndex("unique_player_animal").on(
+      table.playerId,
+      table.animalId,
+    ),
+  }),
+);
 
 export const treasureChests = pgTable("treasure_chests", {
   id: serial("id").primaryKey(),
@@ -159,25 +175,60 @@ export const notificationSettings = pgTable("notification_settings", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertPlayerSchema = createInsertSchema(players).omit({ id: true, createdAt: true });
-export const insertSpinSchema = createInsertSchema(spinHistory).omit({ id: true, createdAt: true });
-export const insertAnimalCollectionSchema = createInsertSchema(animalCollection).omit({ id: true, unlockedAt: true });
-export const insertTreasureChestSchema = createInsertSchema(treasureChests).omit({ id: true, createdAt: true, opened: true });
-export const insertStorySchema = createInsertSchema(animalStories).omit({ id: true, createdAt: true });
-export const insertDonationSchema = createInsertSchema(donations).omit({ id: true, createdAt: true });
-export const insertMessageSchema = createInsertSchema(messages).omit({ id: true, createdAt: true, read: true });
-export const insertJackpotSchema = createInsertSchema(jackpots).omit({ id: true, createdAt: true });
-export const insertJackpotWinSchema = createInsertSchema(jackpotWins).omit({ id: true, createdAt: true });
-export const insertTournamentSchema = createInsertSchema(tournaments).omit({ id: true, createdAt: true });
-export const insertTournamentEntrySchema = createInsertSchema(tournamentEntries).omit({ id: true, joinedAt: true });
-export const insertNotificationSettingsSchema = createInsertSchema(notificationSettings).omit({ id: true, createdAt: true });
+export const insertPlayerSchema = createInsertSchema(players).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertSpinSchema = createInsertSchema(spinHistory).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertAnimalCollectionSchema = createInsertSchema(
+  animalCollection,
+).omit({ id: true, unlockedAt: true });
+export const insertTreasureChestSchema = createInsertSchema(
+  treasureChests,
+).omit({ id: true, createdAt: true, opened: true });
+export const insertStorySchema = createInsertSchema(animalStories).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertDonationSchema = createInsertSchema(donations).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertMessageSchema = createInsertSchema(messages).omit({
+  id: true,
+  createdAt: true,
+  read: true,
+});
+export const insertJackpotSchema = createInsertSchema(jackpots).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertJackpotWinSchema = createInsertSchema(jackpotWins).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertTournamentSchema = createInsertSchema(tournaments).omit({
+  id: true,
+  createdAt: true,
+});
+export const insertTournamentEntrySchema = createInsertSchema(
+  tournamentEntries,
+).omit({ id: true, joinedAt: true });
+export const insertNotificationSettingsSchema = createInsertSchema(
+  notificationSettings,
+).omit({ id: true, createdAt: true });
 
 export type Player = typeof players.$inferSelect;
 export type InsertPlayer = z.infer<typeof insertPlayerSchema>;
 export type SpinHistoryRecord = typeof spinHistory.$inferSelect;
 export type InsertSpin = z.infer<typeof insertSpinSchema>;
 export type AnimalCollection = typeof animalCollection.$inferSelect;
-export type InsertAnimalCollection = z.infer<typeof insertAnimalCollectionSchema>;
+export type InsertAnimalCollection = z.infer<
+  typeof insertAnimalCollectionSchema
+>;
 export type TreasureChest = typeof treasureChests.$inferSelect;
 export type InsertTreasureChest = z.infer<typeof insertTreasureChestSchema>;
 export type PurchaseRecord = typeof purchaseHistory.$inferSelect;
@@ -196,7 +247,9 @@ export type InsertTournament = z.infer<typeof insertTournamentSchema>;
 export type TournamentEntry = typeof tournamentEntries.$inferSelect;
 export type InsertTournamentEntry = z.infer<typeof insertTournamentEntrySchema>;
 export type NotificationSettings = typeof notificationSettings.$inferSelect;
-export type InsertNotificationSettings = z.infer<typeof insertNotificationSettingsSchema>;
+export type InsertNotificationSettings = z.infer<
+  typeof insertNotificationSettingsSchema
+>;
 
 export const spinRequestSchema = z.object({
   gameSlug: z.string(),
@@ -207,14 +260,24 @@ export type SpinRequest = z.infer<typeof spinRequestSchema>;
 
 export interface CascadeStep {
   reels: string[][];
-  winLines: { line: number; symbols: string[]; multiplier: number; positions: number[] }[];
+  winLines: {
+    line: number;
+    symbols: string[];
+    multiplier: number;
+    positions: number[];
+  }[];
   winAmount: number;
   cascadeMultiplier: number;
 }
 
 export interface SpinResult {
   reels: string[][];
-  winLines: { line: number; symbols: string[]; multiplier: number; positions?: number[] }[];
+  winLines: {
+    line: number;
+    symbols: string[];
+    multiplier: number;
+    positions?: number[];
+  }[];
   winAmount: number;
   newBalance: number;
   scatterCount: number;

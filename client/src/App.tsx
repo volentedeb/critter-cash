@@ -41,7 +41,7 @@ async function pushBalanceToServer() {
         writeCoins(data.tokenBalance);
       }
       queryClient.setQueryData(["/api/player"], (old: Player | undefined) =>
-        old ? { ...old, tokenBalance: data.tokenBalance } : old
+        old ? { ...old, tokenBalance: data.tokenBalance } : old,
       );
     }
   } catch {}
@@ -63,7 +63,9 @@ function TokenSync() {
 
   useEffect(() => {
     const interval = setInterval(pushBalanceToServer, 60_000);
-    const onVisible = () => { if (document.visibilityState === "visible") pushBalanceToServer(); };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") pushBalanceToServer();
+    };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       clearInterval(interval);
@@ -85,25 +87,43 @@ function ScrollToTop() {
 function Router() {
   const [location] = useLocation();
   const Page =
-    location === "/"                      ? Lobby :
-    location === "/game/cool-cats"        ? CoolCatsPage :
-    location === "/game/chicken-coop"     ? ChickenCoopPage :
-    location === "/game/playful-puppies"  ? PlayfulPuppiesPage :
-    location === "/game/savanna"          ? SavannaPage :
-    location === "/game/under-the-sea"    ? UnderTheSeaPage :
-    location === "/game/monkey-jungle"    ? MonkeyJunglePage :
-    location === "/shop"                  ? Shop :
-    location === "/collection"            ? Collection :
-    location === "/checkout/success"      ? CheckoutSuccess :
-    location === "/stories"               ? Stories :
-    location === "/charity"               ? Charity :
-    location === "/donate/success"        ? DonateSuccess :
-    location === "/messages"              ? MessagesPage :
-    location === "/settings"              ? SettingsPage :
-    location === "/tournaments"           ? TournamentsPage :
-    location === "/auth"                  ? AuthPage :
-    location === "/profile"               ? ProfilePage :
-                                            NotFound;
+    location === "/"
+      ? Lobby
+      : location === "/game/cool-cats"
+        ? CoolCatsPage
+        : location === "/game/chicken-coop"
+          ? ChickenCoopPage
+          : location === "/game/playful-puppies"
+            ? PlayfulPuppiesPage
+            : location === "/game/savanna"
+              ? SavannaPage
+              : location === "/game/under-the-sea"
+                ? UnderTheSeaPage
+                : location === "/game/monkey-jungle"
+                  ? MonkeyJunglePage
+                  : location === "/shop"
+                    ? Shop
+                    : location === "/collection"
+                      ? Collection
+                      : location === "/checkout/success"
+                        ? CheckoutSuccess
+                        : location === "/stories"
+                          ? Stories
+                          : location === "/charity"
+                            ? Charity
+                            : location === "/donate/success"
+                              ? DonateSuccess
+                              : location === "/messages"
+                                ? MessagesPage
+                                : location === "/settings"
+                                  ? SettingsPage
+                                  : location === "/tournaments"
+                                    ? TournamentsPage
+                                    : location === "/auth"
+                                      ? AuthPage
+                                      : location === "/profile"
+                                        ? ProfilePage
+                                        : NotFound;
 
   return (
     <>

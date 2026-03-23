@@ -18,7 +18,12 @@ export function writeCoins(n: number) {
   try {
     const clamped = Math.max(0, Math.round(n));
     localStorage.setItem(COINS_KEY, String(clamped));
-    window.dispatchEvent(new StorageEvent("storage", { key: COINS_KEY, newValue: String(clamped) }));
+    window.dispatchEvent(
+      new StorageEvent("storage", {
+        key: COINS_KEY,
+        newValue: String(clamped),
+      }),
+    );
   } catch {}
 }
 
